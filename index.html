@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Portfolio — Cassandra M. Behagan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --deep-purple: #2D1B69;
+            --purple: #4A2C8F;
+            --lavender: #9B7FD4;
+            --soft-lavender: #D4C5F0;
+            --pale-lavender: #F0EBFF;
+            --royal-blue: #2C5F8F;
+            --blue-light: #7BAFD4;
+            --gold: #D4A017;
+            --gold-light: #F0C842;
+            --gold-pale: #FFF3C4;
+            --cream: #FFF8F0;
+            --warm-beige: #F5EDD8;
+            --paper: #FDFAF3;
+            --text-dark: #1A0F3C;
+            --text-mid: #4A3870;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--deep-purple); overflow-x: hidden; cursor: default; }
+
+        /* NAV */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(45, 27, 105, 0.95); backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--gold); padding: 0 2rem;
+            display: flex; align-items: center; justify-content: space-between; height: 56px;
+        }
+        .nav-logo { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: var(--gold-light); letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 0.3rem; list-style: none; }
+        .nav-links a {
+            color: var(--soft-lavender); text-decoration: none; font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 1.5px; text-transform: uppercase; padding: 0.4rem 0.8rem;
+            border-radius: 20px; transition: all 0.3s ease; border: 1px solid transparent;
+        }
+        .nav-links a:hover { background: rgba(212,160,23,0.2); border-color: var(--gold); color: var(--gold-light); }
+
+        section { position: relative; overflow: hidden; }
+
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .washi-tape { position: absolute; height: 22px; border-radius: 2px; opacity: 0.85; }
+        .star { position: absolute; font-size: 1rem; color: var(--gold-light); animation: twinkle 3s ease-in-out infinite; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .pushpin {
+            position: absolute; width: 20px; height: 20px;
+            background: radial-gradient(circle at 35% 35%, #ff6b6b, #c0392b);
+            border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.5), inset 0 -1px 3px rgba(0,0,0,0.3); z-index: 10;
+        }
+        .pushpin::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+            width: 4px; height: 10px; background: #888; border-radius: 0 0 3px 3px;
+        }
+
+        /* POLAROID */
+        .polaroid {
+            background: white; padding: 12px 12px 40px;
+            box-shadow: 3px 4px 18px rgba(0,0,0,0.35); position: relative; transition: transform 0.3s ease;
+        }
+        .polaroid:hover { transform: rotate(0deg) scale(1.03) !important; }
+        .polaroid img { width: 100%; height: auto; display: block; }
+        .polaroid-caption {
+            position: absolute; bottom: 8px; left: 0; right: 0; text-align: center;
+            font-family: 'Dancing Script', cursive; font-size: 0.9rem; color: var(--text-mid);
+        }
+
+        /* STICKY NOTE */
+        .sticky-note {
+            background: linear-gradient(135deg, #fff9c4, #fff3a0);
+            padding: 1.5rem; box-shadow: 3px 4px 14px rgba(0,0,0,0.25), inset 0 -2px 4px rgba(0,0,0,0.05);
+            position: relative; border-radius: 2px;
+        }
+        .sticky-note::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px;
+            background: linear-gradient(90deg, #ffe082, #ffd54f, #ffe082); border-radius: 2px 2px 0 0;
+        }
+        .sticky-note p { font-size: 0.82rem; line-height: 1.7; color: #333; font-family: 'Special Elite', monospace; }
+
+        /* RECEIPT */
+        .receipt {
+            background: var(--paper); font-family: 'Special Elite', monospace;
+            padding: 2rem 1.5rem; box-shadow: 4px 6px 20px rgba(0,0,0,0.4);
+            position: relative; max-width: 360px; margin: 0 auto;
+        }
+        .receipt::before, .receipt::after { content: ''; position: absolute; left: 0; right: 0; height: 14px; }
+        .receipt::before {
+            top: -7px;
+            background: repeating-linear-gradient(135deg, var(--paper) 0, var(--paper) 7px, #ccc 7px, #ccc 8px);
+            clip-path: polygon(0 0,100% 0,100% 100%,95% 60%,90% 100%,85% 60%,80% 100%,75% 60%,70% 100%,65% 60%,60% 100%,55% 60%,50% 100%,45% 60%,40% 100%,35% 60%,30% 100%,25% 60%,20% 100%,15% 60%,10% 100%,5% 60%,0 100%);
+        }
+        .receipt::after {
+            bottom: -7px;
+            clip-path: polygon(0 100%,100% 100%,100% 0,95% 40%,90% 0,85% 40%,80% 0,75% 40%,70% 0,65% 40%,60% 0,55% 40%,50% 0,45% 40%,40% 0,35% 40%,30% 0,25% 40%,20% 0,15% 40%,10% 0,5% 40%,0 0);
+            background: var(--paper);
+        }
+        .receipt-title { text-align: center; font-size: 1rem; font-weight: bold; letter-spacing: 2px; color: #333; border-bottom: 2px dashed #aaa; padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
+        .receipt-shop { text-align: center; font-size: 0.7rem; color: #666; margin-bottom: 1rem; }
+        .receipt-item {
+            display: flex; justify-content: space-between; font-size: 0.78rem; color: #444;
+            border-bottom: 1px dotted #ccc; cursor: pointer; transition: background 0.2s;
+            padding: 0.3rem 0.4rem; border-radius: 3px; text-decoration: none;
+        }
+        .receipt-item:hover { background: rgba(212,160,23,0.15); color: var(--deep-purple); }
+        .receipt-item span:first-child { font-weight: bold; color: var(--purple); margin-right: 0.4rem; }
+        .receipt-barcode { text-align: center; margin-top: 1rem; }
+        .receipt-barcode svg { width: 120px; height: 40px; }
+
+        /* SECTION HEADERS */
+        .section-header-strip {
+            background: var(--deep-purple); padding: 0.6rem 2rem; display: flex;
+            align-items: center; gap: 1rem; border-bottom: 3px solid var(--gold);
+            position: sticky; top: 56px; z-index: 100;
+        }
+        .section-header-strip h2 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--gold-light); letter-spacing: 3px; text-transform: uppercase; }
+        .section-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+        /* SCROLL REVEAL */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* HOME */
+        #home { min-height: 100vh; background: var(--deep-purple); padding-top: 56px; display: flex; flex-direction: column; align-items: center; }
+        .cover-bg {
+            width: 100%; min-height: calc(100vh - 56px);
+            background: radial-gradient(ellipse at 20% 50%, rgba(74,44,143,0.6) 0%, transparent 60%),
+                        radial-gradient(ellipse at 80% 20%, rgba(44,95,143,0.4) 0%, transparent 50%),
+                        radial-gradient(ellipse at 60% 80%, rgba(212,160,23,0.15) 0%, transparent 40%),
+                        var(--deep-purple);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 3rem 2rem 2rem; position: relative;
+        }
+        .cover-lace-top {
+            position: absolute; top: 0; left: 0; right: 0; height: 60px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60'%3E%3Cpath d='M0 30 Q10 0 20 30 Q30 60 40 30 Q50 0 60 30 Q70 60 80 30' fill='none' stroke='rgba(212,160,23,0.3)' stroke-width='1.5'/%3E%3Ccircle cx='10' cy='30' r='2' fill='rgba(212,160,23,0.3)'/%3E%3Ccircle cx='30' cy='30' r='2' fill='rgba(212,160,23,0.3)'/%3E%3Ccircle cx='50' cy='30' r='2' fill='rgba(212,160,23,0.3)'/%3E%3Ccircle cx='70' cy='30' r='2' fill='rgba(212,160,23,0.3)'/%3E%3C/svg%3E") repeat-x center;
+            opacity: 0.7;
+        }
+        .cherub-area { position: absolute; top: 80px; right: 5%; font-size: 5rem; opacity: 0.18; animation: float 5s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .cover-main { text-align: center; }
+        .cover-subtitle-tag {
+            display: inline-block; background: rgba(212,160,23,0.2); border: 1px solid var(--gold);
+            color: var(--gold-light); font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+            padding: 4px 16px; border-radius: 20px; margin-bottom: 1rem; font-family: 'Montserrat', sans-serif;
+        }
+        .cover-title { font-family: 'Playfair Display', serif; font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 900; font-style: italic; color: var(--white); line-height: 1; text-shadow: 0 4px 30px rgba(212,160,23,0.3); margin-bottom: 0.3rem; }
+        .cover-title-accent { display: block; width: 60%; margin: 0.5rem auto; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent); border-radius: 2px; }
+        .cover-name { font-family: 'Dancing Script', cursive; font-size: clamp(1.6rem, 4vw, 2.5rem); color: var(--gold-light); margin: 0.8rem 0 0.4rem; }
+        .cover-details { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; letter-spacing: 2px; color: var(--soft-lavender); line-height: 2; text-transform: uppercase; }
+        .cover-heart { font-size: 1.5rem; color: #38bdf8; animation: heartbeat-blue 1.5s ease-in-out infinite; display: inline-block; margin-top: 1rem; filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 14px #0ea5e9); }
+        @keyframes heartbeat-blue {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px #38bdf8) drop-shadow(0 0 12px #0ea5e9); }
+            50% { transform: scale(1.3); filter: drop-shadow(0 0 12px #7dd3fc) drop-shadow(0 0 24px #38bdf8) drop-shadow(0 0 36px #0284c7); }
+        }
+        .scroll-hint { margin-top: 2rem; display: flex; flex-direction: column; align-items: center; color: var(--soft-lavender); font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; gap: 6px; animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+        /* TOC */
+        .home-toc-section { width: 100%; background: linear-gradient(180deg, var(--deep-purple) 0%, #1e1040 100%); padding: 4rem 2rem; display: flex; flex-direction: column; align-items: center; }
+        .toc-container { max-width: 900px; width: 100%; display: flex; align-items: flex-start; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+        .receipt-wrapper { position: relative; transform: rotate(-2deg); transition: transform 0.3s ease; }
+        .receipt-wrapper:hover { transform: rotate(0deg) scale(1.01); }
+        .toc-deco { flex: 1; min-width: 240px; }
+        .toc-heading { font-family: 'Playfair Display', serif; font-size: 2rem; font-style: italic; color: var(--gold-light); margin-bottom: 1rem; }
+        .toc-subtext { color: var(--soft-lavender); line-height: 1.8; font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; }
+        .star-cluster { margin-top: 1.5rem; font-size: 1.2rem; letter-spacing: 4px; }
+
+        /* REFLECTION */
+        #reflection { background: linear-gradient(135deg, #1e1040 0%, #2d1b69 40%, #1a1535 100%); padding: 2rem 2rem 4rem; overflow: visible; }
+        .reflection-inner { max-width: 1100px; margin: 0 auto; padding: 3rem 0; display: grid; grid-template-columns: 1.7fr 1fr; gap: 3rem; align-items: start; overflow: visible; }
+        .reflection-deco-col { position: relative; }
+        .torn-paper { background: var(--paper); padding: 2rem 1.8rem 2.5rem; position: relative; clip-path: none; box-shadow: 4px 6px 20px rgba(0,0,0,0.4); }
+        .torn-paper h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; color: var(--deep-purple); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--lavender); }
+        .torn-paper p { font-size: 0.82rem; line-height: 1.9; color: #333; margin-bottom: 0.8rem; font-family: 'Special Elite', monospace; }
+        .reflection-ribbon { display: inline-block; background: linear-gradient(90deg, var(--gold), var(--gold-light)); color: var(--deep-purple); padding: 4px 2rem; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; font-family: 'Montserrat', sans-serif; clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%); margin-bottom: 1.5rem; }
+
+        /* GLOWING QUOTE */
+        .glow-quote-wrap { position: relative; padding: 0.5rem; }
+        .glow-quote { background: transparent; border: none; padding: 1rem 0.5rem; font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; font-style: italic; color: var(--white); position: relative; line-height: 1.7; cursor: default; transition: all 0.4s ease; }
+        .glow-quote::before { content: '\201C'; font-size: 5rem; color: var(--gold); line-height: 1; position: absolute; top: -18px; left: 14px; font-family: 'Playfair Display', serif; opacity: 0.7; transition: opacity 0.4s ease; }
+        .glow-quote:hover { text-shadow: 0 0 20px rgba(212,160,23,0.5), 0 0 50px rgba(155,127,212,0.3), 0 0 90px rgba(212,160,23,0.2); }
+        .glow-quote:hover::before { opacity: 1; }
+        .glow-quote .quote-attribution { display: block; margin-top: 1.2rem; font-style: normal; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; letter-spacing: 3px; color: var(--gold-light); text-transform: uppercase; }
+        .glow-ring { position: absolute; inset: -8px; border-radius: 20px; border: 1px solid transparent; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; background: transparent; }
+        .glow-quote-wrap:hover .glow-ring { opacity: 1; border-color: rgba(212,160,23,0.3); box-shadow: 0 0 20px rgba(212,160,23,0.2); animation: pulse-ring 2s ease-in-out infinite; }
+        @keyframes pulse-ring { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.02); opacity: 1; } }
+        .quote-particle { position: absolute; pointer-events: none; font-size: 0.7rem; animation: floatUp 1.5s ease-out forwards; z-index: 20; }
+        @keyframes floatUp { 0% { opacity: 0.9; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-60px) scale(0.5); } }
+
+        /* MIDTERM */
+        #midterm { background: linear-gradient(160deg, #1a0f3c 0%, #2c1f5e 50%, #1e2a4a 100%); padding: 2rem 2rem 4rem; overflow: visible; }
+        .midterm-inner { max-width: 1100px; margin: 0 auto; padding: 3rem 0; overflow: visible; }
+        .midterm-subtitle { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--soft-lavender); font-family: 'Montserrat', sans-serif; margin-bottom: 2rem; margin-top: 1rem; }
+        .midterm-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; align-items: start; }
+        .midterm-outputs-col { display: flex; flex-direction: column; gap: 2rem; }
+
+        /* MIDTERM OVERLAY */
+        .midterm-card-wrap { position: relative; overflow: hidden; }
+        .midterm-reflection-overlay {
+            position: absolute; inset: 0; background: rgba(45,27,105,0.96);
+            display: flex; flex-direction: column; justify-content: center; padding: 1.5rem;
+            opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none; z-index: 20; border: 2px solid var(--gold);
+        }
+        .midterm-card-wrap:hover .midterm-reflection-overlay { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .midterm-reflection-overlay h4 { font-family: 'Playfair Display', serif; font-size: 0.85rem; font-style: italic; color: var(--gold-light); margin-bottom: 0.8rem; padding-bottom: 0.5rem; border-bottom: 1px solid rgba(212,160,23,0.4); letter-spacing: 1px; }
+        .midterm-reflection-overlay p { font-family: 'Special Elite', monospace; font-size: 0.72rem; line-height: 1.8; color: var(--soft-lavender); overflow-y: auto; max-height: 340px; }
+        .midterm-reflection-overlay p::-webkit-scrollbar { width: 3px; }
+        .midterm-reflection-overlay p::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+        .hover-hint { position: absolute; bottom: 10px; right: 12px; font-size: 0.55rem; font-family: 'Montserrat', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); opacity: 0.6; z-index: 5; pointer-events: none; animation: bounce 2s ease-in-out infinite; }
+
+        .corkboard-card { background: linear-gradient(135deg, #c8a96e 0%, #b8956a 100%); padding: 1.5rem; border-radius: 4px; box-shadow: 6px 8px 24px rgba(0,0,0,0.5), inset 0 0 40px rgba(0,0,0,0.1); position: relative; }
+        .corkboard-card::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Ccircle cx='2' cy='2' r='0.8' fill='rgba(0,0,0,0.08)'/%3E%3C/svg%3E") repeat; border-radius: 4px; }
+        .corkboard-card .pushpin { top: -10px; left: 50%; transform: translateX(-50%); }
+        .card-title-strip { background: var(--deep-purple); color: var(--gold-light); font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 2px; text-align: center; padding: 0.4rem; margin-bottom: 1rem; margin-top: 0.5rem; border: 1px solid var(--gold); }
+        .midterm-exam-card { background: var(--deep-purple); border: 2px solid var(--gold); padding: 1.5rem; position: relative; box-shadow: 0 0 30px rgba(212,160,23,0.2), 6px 8px 24px rgba(0,0,0,0.5); }
+        .midterm-exam-card .gold-frame-corner { position: absolute; width: 28px; height: 28px; border-color: var(--gold); border-style: solid; }
+        .midterm-exam-card .gold-frame-corner.tl { top: 4px; left: 4px; border-width: 2px 0 0 2px; }
+        .midterm-exam-card .gold-frame-corner.tr { top: 4px; right: 4px; border-width: 2px 2px 0 0; }
+        .midterm-exam-card .gold-frame-corner.bl { bottom: 4px; left: 4px; border-width: 0 0 2px 2px; }
+        .midterm-exam-card .gold-frame-corner.br { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
+        .long-quiz-card { background: linear-gradient(135deg, #1a2a4a, #1a3060); border: 1px solid var(--blue-light); padding: 1.5rem; position: relative; box-shadow: 6px 8px 24px rgba(0,0,0,0.4); }
+        .film-strip-v { display: flex; flex-direction: column; background: #111; padding: 6px 4px; gap: 3px; width: 36px; }
+        .film-hole-v { width: 28px; height: 14px; background: #000; border: 1px solid #333; border-radius: 2px; }
+        .film-strip-side { display: flex; gap: 0.5rem; align-items: flex-start; }
+        .film-frames-h { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+
+        /* FINALS */
+        #finals { background: linear-gradient(155deg, #1e2a4a 0%, #1a1040 40%, #2d1b69 100%); padding: 2rem 2rem 4rem; }
+        .finals-inner { max-width: 1200px; margin: 0 auto; padding: 3rem 0; }
+        .finals-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3rem; align-items: start; }
+        .finals-notes-col { display: flex; flex-direction: column; gap: 1.5rem; }
+        .finals-outputs-col { display: flex; flex-direction: column; gap: 2.5rem; padding-top: 0.5rem; }
+        .finals-output-card { position: relative; }
+        .string-hang { display: flex; flex-direction: column; align-items: center; }
+        .string-line { width: 2px; height: 28px; background: linear-gradient(180deg, transparent, #a07840, #7a5a2a); }
+        .string-knot { width: 7px; height: 7px; background: radial-gradient(circle at 40% 40%, #c8944a, #7a5a2a); border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.4); margin-bottom: -1px; }
+
+        .themed-card { padding: 1.2rem 1.2rem 1.6rem; box-shadow: 4px 6px 22px rgba(0,0,0,0.55); position: relative; transition: transform 0.35s cubic-bezier(0.34,1.2,0.64,1), box-shadow 0.35s ease; cursor: default; }
+        .themed-card:hover { box-shadow: 6px 10px 36px rgba(0,0,0,0.7); transform: rotate(0deg) scale(1.025) translateY(-4px) !important; }
+
+        /* card image styling */
+        .card-img { width: 100%; height: auto; display: block; }
+
+        .card-cinema { background: linear-gradient(160deg, #1a0000 0%, #2d0808 60%, #1a0d0d 100%); border: 2px solid #7a1a1a; transform: rotate(-2.5deg); }
+        .card-cinema::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #1a0000 0, #1a0000 6px, #c0392b 6px, #c0392b 10px); }
+        .card-cinema .card-theme-icon { color: #e74c3c; }
+        .card-cinema .card-badge { background: #c0392b; color: #fff; }
+        .card-cinema .card-title-inner { color: #f5b7b1; }
+
+        .card-scholar { background: linear-gradient(160deg, #0a1a0a 0%, #0f2810 60%, #0a1a0a 100%); border: 2px solid #2d5a2d; transform: rotate(2deg); }
+        .card-scholar::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #0a1a0a 0, #0a1a0a 6px, #27ae60 6px, #27ae60 10px); }
+        .card-scholar .card-theme-icon { color: #2ecc71; }
+        .card-scholar .card-badge { background: #27ae60; color: #fff; }
+        .card-scholar .card-title-inner { color: #a9dfbf; }
+
+        .card-business { background: linear-gradient(160deg, #0a0a1a 0%, #0d1030 60%, #0a0820 100%); border: 2px solid #1a3a6a; transform: rotate(-1.5deg); }
+        .card-business::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #0a0a1a 0, #0a0a1a 6px, #2980b9 6px, #2980b9 10px); }
+        .card-business .card-theme-icon { color: #3498db; }
+        .card-business .card-badge { background: #2980b9; color: #fff; }
+        .card-business .card-title-inner { color: #aed6f1; }
+
+        .card-velvet { background: linear-gradient(160deg, #160a2d 0%, #2d1b55 60%, #1a0f3c 100%); border: 2px solid #5a2d8a; transform: rotate(2.5deg); }
+        .card-velvet::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: repeating-linear-gradient(90deg, #160a2d 0, #160a2d 6px, #8e44ad 6px, #8e44ad 10px); }
+        .card-velvet .card-theme-icon { color: #a855f7; }
+        .card-velvet .card-badge { background: #8e44ad; color: #fff; }
+        .card-velvet .card-title-inner { color: #d7bde2; }
+
+        .card-header-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem; }
+        .card-theme-icon { font-size: 1.3rem; }
+        .card-badge { font-size: 0.5rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; font-family: 'Montserrat', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; }
+        .card-title-inner { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.8rem; }
+        .card-bottom-deco { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+
+        /* FEEDBACK */
+        #feedback { background: linear-gradient(160deg, #f5ebd8 0%, #ede0f5 50%, #d4c5f0 100%); padding: 2rem 2rem 5rem; }
+        .feedback-inner { max-width: 900px; margin: 0 auto; padding: 3rem 0; display: flex; flex-direction: column; align-items: center; }
+        #feedback .section-header-strip { background: rgba(45,27,105,0.9); width: 100%; margin-bottom: 3rem; border-radius: 0; }
+        .letter-card { background: white; max-width: 680px; width: 100%; padding: 3rem 3.5rem; box-shadow: 0 10px 50px rgba(45,27,105,0.25); position: relative; border: 1px solid rgba(155,127,212,0.3); }
+        .letter-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: linear-gradient(90deg, var(--deep-purple), var(--lavender), var(--gold), var(--lavender), var(--deep-purple)); }
+        .letter-floral-tl, .letter-floral-tr, .letter-floral-bl, .letter-floral-br { position: absolute; font-size: 2rem; opacity: 0.15; }
+        .letter-floral-tl { top: 12px; left: 12px; }
+        .letter-floral-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+        .letter-floral-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+        .letter-floral-br { bottom: 12px; right: 12px; transform: scale(-1); }
+        .letter-dear { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--deep-purple); margin-bottom: 1.5rem; }
+        .pull-quote-card { background: linear-gradient(135deg, var(--gold-pale), #fff3c4); border-left: 4px solid var(--gold); padding: 1rem 1.5rem; margin: 1.5rem 0; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; color: var(--text-dark); }
+        .letter-body { font-family: 'Special Elite', monospace; font-size: 0.82rem; line-height: 2; color: #333; margin-bottom: 1rem; }
+        .letter-closing { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--purple); margin-top: 1.5rem; }
+        .letter-signature { font-family: 'Dancing Script', cursive; font-size: 1.3rem; color: var(--text-dark); margin-top: 0.5rem; }
+
+        /* FOOTER */
+        footer { background: #0d0820; border-top: 2px solid var(--gold); padding: 2rem; text-align: center; color: var(--soft-lavender); font-size: 0.7rem; letter-spacing: 2px; font-family: 'Montserrat', sans-serif; }
+        footer .footer-name { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: var(--gold-light); margin-bottom: 0.3rem; }
+
+        /* UTILITY */
+        .deco-stars { letter-spacing: 6px; font-size: 0.9rem; }
+        .gold-divider { width: 80px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0.8rem auto; }
+        .washi-gold { background: repeating-linear-gradient(90deg, rgba(212,160,23,0.7) 0, rgba(212,160,23,0.7) 8px, rgba(212,160,23,0.5) 8px, rgba(212,160,23,0.5) 12px); }
+        .washi-purple { background: repeating-linear-gradient(90deg, rgba(74,44,143,0.7) 0, rgba(74,44,143,0.7) 8px, rgba(155,127,212,0.5) 8px, rgba(155,127,212,0.5) 12px); }
+        .washi-blue { background: repeating-linear-gradient(90deg, rgba(44,95,143,0.7) 0, rgba(44,95,143,0.7) 8px, rgba(123,175,212,0.5) 8px, rgba(123,175,212,0.5) 12px); }
+
+        @media (max-width: 900px) {
+            .reflection-inner, .midterm-layout, .finals-layout { grid-template-columns: 1fr !important; }
+            .nav-links { display: none; }
+            .cover-title { font-size: 3rem; }
+            .toc-container { flex-direction: column; align-items: center; }
+            .finals-outputs-col { padding-left: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-logo">✦ Cassy's E-Portfolio</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+            <li><a href="#midterm">Midterm</a></li>
+            <li><a href="#finals">Finals</a></li>
+            <li><a href="#feedback">Feedback</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECTION 1: HOME -->
+    <section id="home">
+        <div class="cover-bg paper-texture">
+            <div class="cover-lace-top"></div>
+            <div class="cherub-area"></div>
+            <span class="star" style="top:15%;left:8%;animation-delay:0s">✦</span>
+            <span class="star" style="top:25%;left:92%;animation-delay:0.7s">★</span>
+            <span class="star" style="top:70%;left:5%;animation-delay:1.2s">✧</span>
+            <span class="star" style="top:80%;left:88%;animation-delay:0.4s">✦</span>
+            <span class="star" style="top:45%;left:3%;animation-delay:1.8s">⋆</span>
+
+            <div class="cover-main reveal">
+                <div class="polaroid" style="width:180px;margin:1.5rem auto;transform:rotate(-1.5deg);">
+                    <img src="assets/profile.jpg" alt="Cassy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+                    <div class="polaroid-caption" style="font-family:'Dancing Script',cursive;font-size:1.3rem;color:#b8960c;font-weight:700;padding:6px 0 2px;">Cassy</div>
+                </div>
+                <div class="cover-subtitle-tag">✦ BSIT 2A - CCMS ✦</div>
+                <h1 class="cover-title">E-Portfolio</h1>
+                <div class="cover-title-accent"></div>
+                <div class="cover-name">Cassandra M. Behagan</div>
+                <div class="cover-details">
+                    GE Elec 6: Readings Visual Arts<br>
+                    Camarines Norte State College
+                </div>
+                <div class="cover-heart">♥</div>
+            </div>
+
+            <div class="scroll-hint reveal">
+                <span>Scroll to explore</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6,9 12,15 18,9" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- TOC RECEIPT -->
+        <div class="home-toc-section">
+            <div class="toc-container">
+                <div class="toc-deco reveal-left">
+                    <h2 class="toc-heading">Table of<br>Contents</h2>
+                    <p class="toc-subtext">A curated collection of academic work,<br>reflections, and creative outputs — all in one place.</p>
+                    <div class="star-cluster">
+                        <span class="deco-stars" style="color:var(--gold-light)">✦ ★ ✧ ⋆ ✦</span>
+                    </div>
+                    <div style="margin-top:1.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                        <div class="washi-tape washi-gold" style="width:80px;position:relative;display:inline-block;height:20px;border-radius:2px;"></div>
+                        <div class="washi-tape washi-purple" style="width:60px;position:relative;display:inline-block;height:20px;border-radius:2px;"></div>
+                        <div class="washi-tape washi-blue" style="width:90px;position:relative;display:inline-block;height:20px;border-radius:2px;"></div>
+                    </div>
+                </div>
+
+                <div class="receipt-wrapper reveal-right">
+                    <svg style="position:absolute;top:-20px;left:30px;z-index:10" width="24" height="50" viewBox="0 0 24 50">
+                        <path d="M12 4 Q20 4 20 12 L20 38 Q20 46 12 46 Q4 46 4 38 L4 12 Q4 6 9 4" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M9 4 Q4 4 4 12 L4 32" fill="none" stroke="#aaa" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <div style="position:absolute;top:-8px;right:20px;color:var(--gold-light);font-size:1.1rem;z-index:10;animation:twinkle 2s infinite;">★</div>
+                    <div style="position:absolute;bottom:10px;right:-10px;color:var(--lavender);font-size:0.9rem;z-index:10;animation:twinkle 2.5s infinite;">✦</div>
+                    <div style="position:absolute;bottom:-5px;left:10px;color:var(--gold);font-size:0.8rem;z-index:10;animation:twinkle 3s infinite 0.5s;">⋆</div>
+                    <div class="receipt">
+                        <div class="receipt-title">E-PORTFOLIO RECEIPT</div>
+                        <div class="receipt-shop">✦ Cassy's Portfolio Shop ✦<br><small style="font-size:0.6rem;color:#888">Camarines Norte State College</small></div>
+                        <div style="text-align:center;font-size:0.65rem;color:#888;margin-bottom:0.8rem;border-top:1px solid #ddd;padding-top:0.5rem;">DATE: A.Y. 2025–2026 &nbsp;|&nbsp; GE Elec 6</div>
+                        <a href="#home" class="receipt-item"><span>01</span> Cover Page</a>
+                        <a href="#reflection" class="receipt-item"><span>02</span> Reflection on the Subject</a>
+                        <a href="#midterm" class="receipt-item"><span>03</span> First Quiz</a>
+                        <a href="#midterm" class="receipt-item"><span>04</span> Long Quiz</a>
+                        <a href="#midterm" class="receipt-item"><span>05</span> Midterm Exam</a>
+                        <a href="#finals" class="receipt-item"><span>06</span> Analysis of Video</a>
+                        <a href="#finals" class="receipt-item"><span>07</span> Discussion Paper</a>
+                        <a href="#finals" class="receipt-item"><span>08</span> PowerPoint</a>
+                        <a href="#finals" class="receipt-item"><span>09</span> Reporting</a>
+                        <a href="#feedback" class="receipt-item"><span>10</span> Feedback to Instructor</a>
+                        <div style="border-top:2px solid #333;margin-top:0.8rem;padding-top:0.5rem;text-align:center;font-size:0.65rem;color:#666;">TOTAL ITEMS: 10 &nbsp;★&nbsp; WITH LOVE ♥</div>
+                        <div class="receipt-barcode">
+                            <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="2" height="25" fill="#333"/><rect x="9" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="12" y="5" width="3" height="25" fill="#333"/><rect x="17" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="20" y="5" width="2" height="25" fill="#333"/><rect x="24" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="27" y="5" width="4" height="25" fill="#333"/><rect x="33" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="36" y="5" width="2" height="25" fill="#333"/><rect x="40" y="5" width="3" height="25" fill="#333"/>
+                                <rect x="45" y="5" width="1" height="25" fill="#333"/><rect x="48" y="5" width="2" height="25" fill="#333"/>
+                                <rect x="52" y="5" width="1" height="25" fill="#333"/><rect x="55" y="5" width="4" height="25" fill="#333"/>
+                                <rect x="61" y="5" width="2" height="25" fill="#333"/><rect x="65" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="68" y="5" width="3" height="25" fill="#333"/><rect x="73" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="76" y="5" width="2" height="25" fill="#333"/><rect x="80" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="83" y="5" width="4" height="25" fill="#333"/><rect x="89" y="5" width="2" height="25" fill="#333"/>
+                                <rect x="93" y="5" width="1" height="25" fill="#333"/><rect x="96" y="5" width="3" height="25" fill="#333"/>
+                                <rect x="101" y="5" width="2" height="25" fill="#333"/><rect x="105" y="5" width="1" height="25" fill="#333"/>
+                                <rect x="108" y="5" width="2" height="25" fill="#333"/>
+                                <text x="60" y="38" font-size="6" text-anchor="middle" fill="#666" font-family="monospace">GEElec6-CNSC-2025-2026</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: REFLECTION -->
+    <section id="reflection">
+        <div class="section-header-strip">
+            <div class="section-dot"></div>
+            <h2>✦ Reflection on the Subject</h2>
+            <div class="section-dot"></div>
+        </div>
+
+        <div class="reflection-inner">
+            <div class="reflection-deco-col reveal-left">
+                <div style="position:relative;">
+                    <div class="washi-tape washi-gold" style="position:absolute;top:-10px;left:20px;width:120px;z-index:10;transform:rotate(-2deg);height:20px;border-radius:2px;"></div>
+                    <div class="torn-paper">
+                        <h3>My Reflection</h3>
+                        <p>I will be honest — I was not the kind of person who walked into this subject with a deep love for art. Art was never really my world. I was a BSIT student, more comfortable with screens and logic than with paintings and principles. When I first saw the course outline for GE Elec 6, the words <em>visual arts</em>, <em>art movements</em>, <em>cinematographic techniques</em>, and <em>theatrical balance</em> did not exactly excite me. It felt like a subject I would simply have to get through.</p>
+                        <p>But getting through it turned out to be something else entirely.</p>
+                        <p>The early weeks were a genuine eye-opener. I had never thought to ask why we study art, or what it even means to <em>read</em> something visual rather than just look at it. Learning the distinction between an author's meaning and an audience's meaning in visual analysis made me realize that art is never passive — it asks something of the person in front of it. The elements and principles of art, which I had initially dismissed as things I would memorize and forget, quietly became a framework I started applying without thinking about it, not just in class but in the way I noticed things around me.</p>
+                        <p>What surprised me most was the social dimension of visual arts — the lessons on social consciousness, social justice, and the purposes art serves in a community. I had always thought of art as decoration, as something beautiful but ultimately ornamental. Studying Joey Velasco's <em>Hapag ng Pag-asa</em> and watching <em>Sa Kambas ng Lipunan</em> completely dismantled that assumption. Those lessons showed me that art can be an act of protest, of witness, of love — that a single painting could hold the lives of real, forgotten people and demand that the world see them.</p>
+                        <p>The final term broadened that understanding even further. Moving through Photography, Film, Cinema, and Theater in those reporting weeks, it became clear that every visual art form has its own language, its own grammar, its own way of making meaning. I had watched films my whole life without ever thinking about cinematographic techniques or aesthetic factors. I had sat in audiences without understanding the invisible architecture of what made a performance work. The deeper the course went, the more I realized how much I had been missing — not because I lacked intelligence, but because I had never been given the vocabulary to see.</p>
+                        <p style="font-style:italic;color:#555;">I will not pretend this subject changed everything overnight. But it did something quieter and more lasting — it taught me how to pay attention. I left GE Elec 6 not as someone who suddenly loves art, but as someone who finally understands why it matters. That, I think, is a more honest and more durable thing to take away. The appreciation came after the lessons, and in some ways, that makes it feel more truly mine.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal-right" style="display:flex;flex-direction:column;gap:1.5rem;">
+                <div class="reflection-ribbon">GE Elec 6 · Reading Visual Arts</div>
+                <div class="glow-quote-wrap" id="glowQuoteWrap">
+                    <div class="glow-ring" id="glowRing"></div>
+                    <div class="glow-quote" id="glowQuote">
+                        Art enables us to find ourselves and lose ourselves at the same time.
+                        <span class="quote-attribution">— Thomas Merton</span>
+                    </div>
+                </div>
+                <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.5rem;">
+                    <span class="star" style="position:static;animation-delay:0s">✦</span>
+                    <span class="star" style="position:static;animation-delay:0.5s">★</span>
+                    <span class="star" style="position:static;animation-delay:1s">✧</span>
+                    <span class="star" style="position:static;animation-delay:1.5s">✦</span>
+                    <span class="star" style="position:static;animation-delay:2s">⋆</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MIDTERM -->
+    <section id="midterm">
+        <div class="section-header-strip">
+            <div class="section-dot"></div>
+            <h2>✦ Midterm Period</h2>
+            <div class="section-dot"></div>
+        </div>
+
+        <div class="midterm-inner">
+            <div class="midterm-subtitle reveal">First Quiz · Long Quiz · Midterm Exam</div>
+            <div class="midterm-layout">
+                <div class="midterm-outputs-col">
+
+                    <!-- First Quiz -->
+                    <div class="midterm-card-wrap corkboard-card reveal-left">
+                        <div class="pushpin" style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);"></div>
+                        <div class="card-title-strip">01 · FIRST QUIZ</div>
+                        <div class="polaroid" style="transform:rotate(-1.5deg);">
+                            <img src="assets/first-quiz.jpg" alt="First Quiz" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+                            <div class="polaroid-caption">First Quiz ✦</div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:0.8rem;align-items:center;">
+                            <div class="washi-tape washi-purple" style="position:static;width:60px;height:16px;border-radius:2px;display:inline-block;"></div>
+                            <span style="color:var(--gold-light);font-size:0.9rem;letter-spacing:4px;">★ ✦ ★</span>
+                            <div class="washi-tape washi-gold" style="position:static;width:50px;height:16px;border-radius:2px;display:inline-block;"></div>
+                        </div>
+                        <div class="hover-hint">✦ hover to reflect</div>
+                        <div class="midterm-reflection-overlay">
+                            <h4>✍ My Reflection — First Quiz</h4>
+                            <p>Looking back at this first quiz, an 8 out of 10 is something I am genuinely proud of, even if a small part of me wished those last two points had gone differently. The quiz covered fundamental concepts in visual arts — things like medium, technique, curation, and the various forms and methods that artists use to create their work — and while most of it came back to me naturally, the two items I missed were a quiet reminder that some concepts had slipped through the cracks between lessons and memory. It was humbling in the best way; I realized that art is a much wider vocabulary than I had given it credit for, and that knowing a few terms is not the same as truly understanding the language. Still, scoring 8 out of 10 on the very first quiz gave me a sense that I was starting the subject on solid ground, and those two missed answers became less of a disappointment and more of a nudge — a signal to pay closer attention, review more carefully, and not take for granted the details that seem small but carry real meaning in the study of visual arts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Long Quiz -->
+                    <div class="midterm-card-wrap long-quiz-card reveal-left" style="transition-delay:0.1s">
+                        <div class="film-strip-side">
+                            <div class="film-strip-v">
+                                <div class="film-hole-v"></div>
+                                <div class="film-hole-v"></div>
+                                <div class="film-hole-v"></div>
+                                <div class="film-hole-v"></div>
+                                <div class="film-hole-v"></div>
+                            </div>
+                            <div class="film-frames-h">
+                                <div class="card-title-strip" style="color:var(--blue-light);border-color:var(--blue-light);">02 · LONG QUIZ</div>
+                                <div class="polaroid" style="transform:rotate(1deg);">
+                                    <img src="assets/long-quiz.jpg" alt="Long Quiz" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;">
+                                    <div class="polaroid-caption" style="color:var(--royal-blue)">Long Quiz ✦</div>
+                                </div>
+                                <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;">
+                                    <svg width="16" height="30" viewBox="0 0 16 30">
+                                        <path d="M8 2 Q13 2 13 8 L13 22 Q13 28 8 28 Q3 28 3 22 L3 8 Q3 4 6 2" fill="none" stroke="#7BAFD4" stroke-width="1.5"/>
+                                    </svg>
+                                    <span class="washi-tape washi-blue" style="position:static;width:70px;height:14px;border-radius:2px;display:inline-block;"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hover-hint">✦ hover to reflect</div>
+                        <div class="midterm-reflection-overlay">
+                            <h4>✍ My Reflection — Long Quiz</h4>
+                            <p>This long quiz is one I look back on with a quiet sense of satisfaction — not just because of the score itself, but because of what pushed it higher. The quiz spanned a wide range of visual arts concepts, from matching theories like the Auteur approach and Iconographic analysis, to identifying art forms like installation art, gouache, and industrial design, all the way to enumerating the types of medium, elements, and principles of art — and while the content alone was already a test of how well I had been paying attention, what I did not expect was that something as simple as following the instructions would reward me with extra points. Using a blue ballpen and making sure there were no erasures on my paper earned me bonus points that lifted my score beyond what my answers alone would have given me. It sounds like a small thing, but it taught me something genuinely useful — that discipline and attention to detail are never wasted, and that in academics, just as in art, how you present your work matters just as much as what you put into it. Following instructions is not just about compliance; it is a form of respect for the craft, and this quiz proved that such care, however quiet and unglamorous, always finds its reward.</p>
+                        </div>
+                    </div>
+
+                    <!-- Midterm Exam -->
+                    <div class="midterm-card-wrap midterm-exam-card reveal-left" style="transition-delay:0.2s">
+                        <div class="gold-frame-corner tl"></div>
+                        <div class="gold-frame-corner tr"></div>
+                        <div class="gold-frame-corner bl"></div>
+                        <div class="gold-frame-corner br"></div>
+                        <div style="text-align:center;margin-bottom:1rem;">
+                            <div class="reflection-ribbon" style="font-size:0.6rem;">03 · MIDTERM EXAM</div>
+                        </div>
+                        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold-light);text-align:center;margin-bottom:1.2rem;font-style:italic;">Midterm Exam</div>
+                        <div style="border:3px solid var(--gold);padding:8px;box-shadow:0 0 20px rgba(212,160,23,0.3);">
+                            <img src="assets/midterm-exam.jpg" alt="Midterm Exam" style="width:100%;height:auto;display:block;">
+                        </div>
+                        <div style="margin-top:1rem;text-align:right;">
+                            <span style="background:var(--gold);color:var(--deep-purple);font-size:0.6rem;padding:3px 12px 3px 8px;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:1px;">GE Elec 6 — Reading Visual Arts</span>
+                        </div>
+                        <div style="position:absolute;bottom:30px;left:20px;opacity:0.2;font-size:2rem;">❧</div>
+                        <div style="position:absolute;bottom:30px;right:20px;opacity:0.2;font-size:2rem;transform:scaleX(-1);">❧</div>
+                        <div style="text-align:center;margin-top:1.5rem;">
+                            <span class="deco-stars" style="color:var(--gold-light);">✦ ★ ✦ ★ ✦</span>
+                        </div>
+                        <div class="hover-hint">✦ hover to reflect</div>
+                        <div class="midterm-reflection-overlay">
+                            <h4>✍ My Reflection — Midterm Exam</h4>
+                            <p>During this time of the semester, I will remember not just for what was on the paper but for the state I was in while answering it. I walked into the midterm examination running on caffeine and only a couple of hours of sleep. Exhausted in the truest sense of the word, the kind of tired that sits behind your eyes and makes everything feel slightly slower than it should. The exam itself was no small thing. It was fifty items covering visual arts concepts from the elements and principles of art, to the different approaches of visual analysis like the Formalist, Moral-Sociological, and Auteur approaches, to the deeper questions about how art functions in society and what it means to truly read an artwork rather than simply look at it. And yet, despite all of that, I answered through the fatigue, drew on everything I had studied and absorbed throughout the semester, and came out with a score I am genuinely proud of. Looking back, that result means more to me precisely because of how hard the circumstances were — it told me that the learning had gone somewhere deeper than just short-term memory, that even when I was running on empty, the knowledge was still there, steady and intact, just waiting to be called on.</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="midterm-blank-col"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: FINALS -->
+    <section id="finals">
+        <div class="section-header-strip">
+            <div class="section-dot"></div>
+            <h2>✦ Finals Period</h2>
+            <div class="section-dot"></div>
+        </div>
+
+        <div class="finals-inner">
+            <div class="finals-layout">
+
+                <!-- LEFT -->
+                <div class="finals-notes-col reveal-left">
+                    <div style="font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--blue-light);font-family:'Montserrat',sans-serif;margin-bottom:3.5rem;word-break:break-word;white-space:normal;line-height:3;">Analysis of Video · Discussion Paper · PowerPoint · Reporting</div>
+                    <div style="text-align:center;margin-top:3.5rem;">
+                        <span class="deco-stars" style="color:var(--gold-light);font-size:1rem;">✦ ★ ✦ ★ ✦</span>
+                    </div>
+                </div>
+
+                <!-- RIGHT: four cards -->
+                <div class="finals-outputs-col reveal-right">
+
+                    <!-- Card 1: Analysis of Video -->
+                    <div class="finals-output-card">
+                        <div class="string-hang"><div class="string-line"></div><div class="string-knot"></div></div>
+                        <div class="themed-card card-cinema">
+                            <div class="card-header-row">
+                                <span class="card-theme-icon">🎬</span>
+                                <span class="card-badge">Movie Screening</span>
+                                <span style="margin-left:auto;color:#e74c3c;font-size:0.85rem;letter-spacing:2px;">★★★★★</span>
+                            </div>
+                            <div class="card-title-inner">Analysis of Video</div>
+                            <img src="assets/video-analysis.jpg" alt="Analysis of Video" class="card-img">
+                            <div class="card-bottom-deco">
+                                <span style="font-size:1rem;">🍿 🎥</span>
+                                <div class="washi-tape washi-gold" style="position:static;width:50px;height:12px;border-radius:2px;display:inline-block;transform:rotate(-3deg);"></div>
+                            </div>
+                            <div class="sticky-note" style="transform:rotate(-1.8deg);margin-top:1rem;position:relative;">
+                                <div class="pushpin" style="top:-10px;left:50%;transform:translateX(-50%);"></div>
+                                <div style="font-family:'Playfair Display',serif;font-size:0.75rem;font-weight:700;color:#5a3e00;margin-bottom:0.3rem;border-bottom:1px dashed #d4a017;padding-bottom:0.3rem;">🎬 Notes</div>
+                                <div style="font-family:'Special Elite',monospace;font-size:0.75rem;line-height:1.6;color:#333;min-height:60px;">
+                                    <p style="margin-bottom:0.6rem;">Joey Velasco's painting <em>Hapag ng Pag-asa</em> is more than a work of art — it is a mirror held up to Philippine society. The documentary <em>Sa Kambas ng Lipunan</em> reveals the deeply human stories behind the children depicted in the painting, each one representing the forgotten faces of poverty that exist in the margins of our communities. What we saw in that painting were not imaginary figures but real people.</p>
+                                    <p style="margin-bottom:0.6rem;">Every brushstroke carried intention. By placing marginalized children at the same table as Jesus in a reinterpretation of the Last Supper, he challenged the viewer to confront their indifference toward the poor.</p>
+                                    <p>Perhaps the most lasting lesson from the documentary comes from Joey Velasco's own words to the children he painted. He told them that they are not forgotten — that God sees them, that they matter, and that their lives have worth and dignity regardless of what the world has made them feel. In a society that so often renders the poor invisible, Velasco's message to those children was radical in its simplicity: <strong>"You are loved, and you belong at the table."</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Discussion Paper -->
+                    <div class="finals-output-card">
+                        <div class="string-hang"><div class="string-line"></div><div class="string-knot"></div></div>
+                        <div class="themed-card card-scholar">
+                            <div class="card-header-row">
+                                <span class="card-theme-icon">📜</span>
+                                <span class="card-badge">Scholar</span>
+                                <span style="margin-left:auto;color:#2ecc71;font-size:0.7rem;font-family:'Special Elite',monospace;letter-spacing:1px;">ACADEMIC</span>
+                            </div>
+                            <div class="card-title-inner">Discussion Paper</div>
+                            <img src="assets/discussion-paper.jpg" alt="Discussion Paper" class="card-img">
+                            <div class="card-bottom-deco">
+                                <span style="font-size:1rem;">✒️ 📖</span>
+                                <div class="washi-tape washi-purple" style="position:static;width:50px;height:12px;border-radius:2px;display:inline-block;transform:rotate(2deg);"></div>
+                            </div>
+                            <div class="sticky-note" style="transform:rotate(1.5deg);margin-top:1rem;position:relative;background:linear-gradient(135deg,#e8fce8,#d4f5d4);">
+                                <div class="pushpin" style="top:-10px;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#6bbd6b,#2e7d32);"></div>
+                                <div style="font-family:'Playfair Display',serif;font-size:0.75rem;font-weight:700;color:#1b5e20;margin-bottom:0.3rem;border-bottom:1px dashed #27ae60;padding-bottom:0.3rem;">
+                                    📜 Notes
+                                    <a href="https://drive.google.com/file/d/1GGsUSYGosLiaYgZdHTEXYenW1PT2vKsR/view?usp=sharing" target="_blank" style="display:block;margin-top:0.8rem;text-align:center;background:#27ae60;color:#fff;font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.5rem;text-decoration:none;border-radius:3px;">📄 View Discussion Paper</a>
+                                </div>
+                                <div style="font-family:'Special Elite',monospace;font-size:0.75rem;line-height:1.6;color:#333;min-height:60px;">
+                                    <p style="margin-bottom:0.6rem;">Working on this discussion paper about Theater as a group was one of the more enriching experiences this semester. Going through the different elements, classifications, and principles of theatrical design made me realize how much depth and intention goes into every stage production — things I had previously taken for granted as a simple audience member. Learning about how tragedy, comedy, melodrama, and absurd theater each carry distinct purposes helped me see that theater is never just entertainment; it is always saying something about the human condition.</p>
+                                    <p>What struck me most was how Philippine theater, from the Komedya of the Spanish era to contemporary productions like <em>Rak of Aegis</em> and <em>Pingkian</em>, has always been deeply tied to national identity and social consciousness. Our group's research affirmed that the stage has long been a space where Filipinos process their history, voice their struggles, and celebrate their resilience. This paper reminded me that understanding art — in all its forms — is also a way of understanding ourselves.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: PowerPoint -->
+                    <div class="finals-output-card">
+                        <div class="string-hang"><div class="string-line"></div><div class="string-knot"></div></div>
+                        <div class="themed-card card-business">
+                            <div class="card-header-row">
+                                <span class="card-theme-icon">📊</span>
+                                <span class="card-badge">Business</span>
+                                <span style="margin-left:auto;color:#3498db;font-size:0.7rem;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:1px;">PPTX</span>
+                            </div>
+                            <div class="card-title-inner">PowerPoint Presentation</div>
+                            <img src="assets/powerpoint.jpg" alt="PowerPoint Presentation" class="card-img">
+                            <div class="card-bottom-deco">
+                                <span style="font-size:1rem;">💼 📈</span>
+                                <div class="washi-tape washi-blue" style="position:static;width:50px;height:12px;border-radius:2px;display:inline-block;transform:rotate(-1deg);"></div>
+                            </div>
+                            <div class="sticky-note" style="transform:rotate(-1.2deg);margin-top:1rem;position:relative;background:linear-gradient(135deg,#e8f0fe,#d4e4fc);">
+                                <div class="pushpin" style="top:-10px;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#6b9bff,#1565c0);"></div>
+                                <div style="font-family:'Playfair Display',serif;font-size:0.75rem;font-weight:700;color:#0d47a1;margin-bottom:0.3rem;border-bottom:1px dashed #2980b9;padding-bottom:0.3rem;">
+                                    📊 Notes
+                                    <a href="https://canva.link/vynz6xzhj6sxm9u" target="_blank" style="display:block;margin-top:0.8rem;text-align:center;background:#2980b9;color:#fff;font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.5rem;text-decoration:none;border-radius:3px;">📊 View PowerPoint</a>
+                                </div>
+                                <p style="font-family:'Special Elite',monospace;font-size:0.75rem;line-height:1.6;color:#333;">I had always thought of theater as something I simply watched — nothing more than a passive experience where I sat down and let the story wash over me. But learning about its elements and the invisible architecture behind every production completely changed how I see live performance. I found myself thinking about the director's quiet authority shaping every gesture, the way lighting can shift the emotional weight of a single moment, or how a stage's physical layout can alter your entire relationship with the characters. Theater is essentially a collaborative illusion built in real time, and the audience is never really a passive observer but an active ingredient in that illusion; without people watching, reacting, and breathing together in the same room, the whole thing simply does not exist.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Video Reporting -->
+                    <div class="finals-output-card">
+                        <div class="string-hang"><div class="string-line"></div><div class="string-knot"></div></div>
+                        <div class="themed-card card-velvet">
+                            <div class="card-header-row">
+                                <span class="card-theme-icon">🎭</span>
+                                <span class="card-badge">Cinema</span>
+                                <span style="margin-left:auto;color:#a855f7;font-size:0.85rem;letter-spacing:2px;">★★★★★</span>
+                            </div>
+                            <div class="card-title-inner">Video Reporting</div>
+                            <img src="assets/video-reporting.jpg" alt="Video Reporting" class="card-img">
+                            <div class="card-bottom-deco">
+                                <span style="font-size:1rem;">🎤 💡</span>
+                                <div class="washi-tape washi-purple" style="position:static;width:50px;height:12px;border-radius:2px;display:inline-block;transform:rotate(3deg);"></div>
+                            </div>
+                            <div class="sticky-note" style="transform:rotate(2deg);margin-top:1rem;position:relative;background:linear-gradient(135deg,#f5e8ff,#ead4fc);">
+                                <div class="pushpin" style="top:-10px;left:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 35%,#c06bff,#6a1b9a);"></div>
+                                <div style="font-family:'Playfair Display',serif;font-size:0.75rem;font-weight:700;color:#4a148c;margin-bottom:0.3rem;border-bottom:1px dashed #8e44ad;padding-bottom:0.3rem;">
+                                    🎤 Notes
+                                    <a href="https://drive.google.com/file/d/15SIiRrd67YBvTYZdpDScDKntO5kUBd4q/view?usp=sharing" target="_blank" style="display:block;margin-top:0.8rem;text-align:center;background:#8e44ad;color:#fff;font-family:'Montserrat',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:0.5rem;text-decoration:none;border-radius:3px;">🎤 View Video Reporting</a>
+                                </div>
+                                <p style="font-family:'Special Elite',monospace;font-size:0.75rem;line-height:1.6;color:#333;">I was the one that introduced our topic, theater — covering the etymology of theater, its definition, and the foundational elements of audience and performers, even if the circumstances surrounding it were far from ideal. When our class was forced to shift to an online setup, our group did not treat it as a reason to deliver any less. I was drawn to the idea that the word "theater" itself comes from the Greek theatron, meaning "seeing place," because it reframed the entire topic for me. Theater has always been, at its core, about the act of witnessing, and even in an online classroom, that relationship between performer and observer still held. One of the things I was most proud of was how our group integrated Slido into the presentation, placing a live quiz in between the reporting proper to make the discussion more challenging and genuinely engaging for our classmates. It was a small but meaningful reminder that connection, like theater, does not require a physical stage to be real.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: FEEDBACK -->
+    <section id="feedback">
+        <div class="section-header-strip" style="background:rgba(45,27,105,0.9);position:relative;">
+            <div class="section-dot"></div>
+            <h2>✦ Feedback to the Instructor</h2>
+            <div class="section-dot"></div>
+        </div>
+
+        <div class="feedback-inner">
+            <div style="text-align:center;margin-bottom:2rem;" class="reveal">
+                <div style="font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:var(--deep-purple);font-weight:900;">A Letter of Gratitude</div>
+                <div class="gold-divider"></div>
+                <div style="color:var(--text-mid);font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;font-family:'Montserrat',sans-serif;">From Student to Instructor</div>
+            </div>
+
+            <div class="letter-card reveal">
+                <div class="letter-floral-tl">❧</div>
+                <div class="letter-floral-tr">❧</div>
+                <div class="letter-floral-bl">❧</div>
+                <div class="letter-floral-br">❧</div>
+                <div class="letter-dear">Dear Ma'am Jhonna,</div>
+                <p class="letter-body">Good day!</p>
+                <p class="letter-body">Spending the last semester with you during my second year has been a fun and meaningful time. Although there were more times that we do not meet due to several reasons, the times that we do has left quite the impact.</p>
+                <p class="letter-body">I admire and look up to you for your mastery in the subject and how you present yourself to us in class. You bring a bright yet striking mood that catches our attention. Thank you for always making sure we are actually catching up on the lesson and not just for the sake of finishing the lesson.</p>
+                <div class="pull-quote-card">"I would like to thank you not only for your teaching skills but also for the compassion and consideration that you have given me and our whole block this semester. You have helped us in more ways than you may have realized and we are eternally grateful."</div>
+                <p class="letter-body">Learning Visual Arts with you teaching us was one of the good things that happened this semester.</p>
+                <div class="letter-closing">With love and respect,</div>
+                <div class="letter-signature">Cassandra M. Behagan ♥</div>
+                <div style="text-align:right;margin-top:1rem;font-size:1.5rem;opacity:0.6;">♥ ♥ ♥</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-name">Cassandra M. Behagan</div>
+        BSIT 2A — CCMS &nbsp;✦&nbsp; GE Elec 6: Reading Visual Arts<br>
+        Camarines Norte State College &nbsp;✦&nbsp; A.Y. 2025–2026
+        <div style="margin-top:0.8rem;font-size:1.2rem;letter-spacing:8px;color:var(--gold);opacity:0.6;">✦ ★ ✧ ⋆ ✦</div>
+    </footer>
+
+    <script>
+        // Scroll Reveal
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
+                    setTimeout(() => entry.target.classList.add('visible'), delay * 1000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach((el, i) => { el.dataset.delay = (i % 5) * 0.08; observer.observe(el); });
+
+        // Parallax
+        const coverBg = document.querySelector('.cover-bg');
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (coverBg && y < window.innerHeight * 1.5) coverBg.style.transform = `translateY(${y * 0.25}px)`;
+        }, { passive: true });
+
+        // Nav active
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.style.background = ''; link.style.borderColor = 'transparent'; link.style.color = '';
+                        if (link.getAttribute('href') === '#' + entry.target.id) {
+                            link.style.background = 'rgba(212,160,23,0.2)';
+                            link.style.borderColor = 'var(--gold)';
+                            link.style.color = '#F0C842';
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(s => navObserver.observe(s));
+
+        // Floating stars
+        const coverSection = document.querySelector('#home .cover-bg');
+        if (coverSection) {
+            for (let i = 0; i < 18; i++) {
+                const star = document.createElement('div');
+                star.innerHTML = ['✦','★','✧','⋆','·'][Math.floor(Math.random() * 5)];
+                star.style.cssText = `position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;color:${['#D4A017','#F0C842','#9B7FD4','#D4C5F0','#fff'][Math.floor(Math.random()*5)]};font-size:${0.5+Math.random()*0.8}rem;opacity:${0.1+Math.random()*0.4};pointer-events:none;animation:twinkle ${2+Math.random()*4}s ease-in-out infinite;animation-delay:${Math.random()*4}s;`;
+                coverSection.appendChild(star);
+            }
+        }
+
+        // Polaroid tilt
+        document.querySelectorAll('.polaroid').forEach(p => {
+            const orig = p.style.transform;
+            p.addEventListener('mouseenter', () => { p.style.transform = 'rotate(0deg) scale(1.04)'; p.style.zIndex = '20'; p.style.boxShadow = '6px 10px 30px rgba(0,0,0,0.5)'; });
+            p.addEventListener('mouseleave', () => { p.style.transform = orig; p.style.zIndex = ''; p.style.boxShadow = ''; });
+        });
+
+        // Receipt unroll
+        const receiptWrapper = document.querySelector('.receipt-wrapper');
+        if (receiptWrapper) {
+            const recObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        receiptWrapper.style.transition = 'transform 0.6s cubic-bezier(0.34,1.56,0.64,1), opacity 0.6s ease';
+                        receiptWrapper.style.opacity = '0';
+                        receiptWrapper.style.transform = 'rotate(-6deg) translateY(-20px)';
+                        setTimeout(() => { receiptWrapper.style.opacity = '1'; receiptWrapper.style.transform = 'rotate(-2deg) translateY(0)'; }, 200);
+                        recObserver.unobserve(receiptWrapper);
+                    }
+                });
+            }, { threshold: 0.3 });
+            recObserver.observe(receiptWrapper);
+        }
+
+        // Sparkle cursor
+        let lastTrail = 0;
+        document.addEventListener('mousemove', (e) => {
+            const now = Date.now();
+            if (now - lastTrail < 80) return;
+            lastTrail = now;
+            const symbols = ['✦','★','✧','·','⋆'];
+            const colors = ['#D4A017','#F0C842','#9B7FD4','#D4C5F0'];
+            const el = document.createElement('div');
+            el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+            el.style.cssText = `position:fixed;left:${e.clientX+(Math.random()*20-10)}px;top:${e.clientY+(Math.random()*20-10)}px;pointer-events:none;z-index:9999;font-size:${0.6+Math.random()*0.5}rem;color:${colors[Math.floor(Math.random()*colors.length)]};opacity:0.9;transition:all 0.8s ease;transform:translateY(0);`;
+            document.body.appendChild(el);
+            requestAnimationFrame(() => { el.style.opacity = '0'; el.style.transform = `translateY(-${20+Math.random()*20}px) scale(0.5)`; });
+            setTimeout(() => el.remove(), 800);
+        });
+
+        // Glowing Quote particles
+        const glowQuote = document.getElementById('glowQuote');
+        const glowWrap = document.getElementById('glowQuoteWrap');
+        if (glowQuote && glowWrap) {
+            const symbols = ['✦','★','✧','⋆','·','♥'];
+            const colors = ['#D4A017','#F0C842','#9B7FD4','#D4C5F0','#ffffff'];
+            let particleInterval = null;
+            function spawnParticle() {
+                const particle = document.createElement('div');
+                particle.className = 'quote-particle';
+                particle.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+                particle.style.left = Math.random()*glowWrap.offsetWidth+'px';
+                particle.style.top = Math.random()*glowWrap.offsetHeight+'px';
+                particle.style.color = colors[Math.floor(Math.random()*colors.length)];
+                glowWrap.style.position = 'relative';
+                glowWrap.appendChild(particle);
+                setTimeout(() => particle.remove(), 1500);
+            }
+            glowWrap.addEventListener('mouseenter', () => { glowQuote.style.textShadow = '0 0 20px rgba(212,160,23,0.4), 0 0 40px rgba(155,127,212,0.2)'; particleInterval = setInterval(spawnParticle, 180); });
+            glowWrap.addEventListener('mouseleave', () => { glowQuote.style.textShadow = ''; clearInterval(particleInterval); particleInterval = null; });
+            glowWrap.addEventListener('click', () => { for (let i = 0; i < 14; i++) setTimeout(spawnParticle, i*50); });
+        }
+    </script>
+</body>
+</html>
